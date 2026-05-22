@@ -100,7 +100,9 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
-
+CSRF_TRUSTED_ORIGINS = [
+    "https://pygamesstore.onrender.com",
+]
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/

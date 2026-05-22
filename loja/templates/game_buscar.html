@@ -1,0 +1,39 @@
+{% extends 'navbar_base.html' %}
+{% load static %}
+{% block title %}
+Busca
+{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/buscar_games.css'%}">
+{% endblock %}
+{% block content%}
+
+
+    <!-- Results -->
+    <section id="results">
+        <div class="results-header">
+            <h2>Resultados para <span>{{ busca_nome }}</span></h2>
+            <p>{{game_query.count}} jogo(s) encontrados</p>
+        </div>
+        {% if not game_query.exists %}
+            <div class="results-header">
+                <h2>Nenhum resultado encontrado!</h2>
+            </div>        
+        {% endif %}
+        {% for game in game_query %}
+            <div class="game-grid">
+                <div onclick="window.location.href='/game/id/{{ game.id }}'" class="game-card">
+                    <img src="{% static 'media/' %}{{ game.image_path }}" alt="Jogo">
+                    <div  class="game-info">
+                        <h3>{{ game.titulo }}</h3>
+                        <div class="game-price">{{game.preco}}</div>
+                        <div class="category-tags">
+                            {% for categoria in game.pegar_todas_categorias %}
+                                <span class="tag">categoria.nome_categoria</span>
+                            {% endfor %}    
+                        </div>
+                    </div>
+                </div>
+        {% endfor %}
+    </section>
+{% endblock %}

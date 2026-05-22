@@ -1,0 +1,62 @@
+{% extends 'navbar_base.html' %}
+{% load static %}
+{% block title %}
+    {{game_model.titulo}}
+{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/game_page.css' %}">
+{% endblock %}
+{% block content %}
+
+    <!-- Hero Banner -->
+    <section id="hero" 
+             style="background-image: linear-gradient(180deg, rgba(23, 21, 28, 0.75) 0%, rgba(23, 21, 28, 0.85) 50%, #17151C 95%), 
+                    url('{% static 'media/' %}{{ game_model.image_path }}');">
+        <div class="hero-content">
+            <div class="hero-info">
+                <h1>{{ game_model.titulo }}</h1>
+                
+                <div class="categories">
+                    {% for categoria in game_model.pegar_categorias_game %}
+                        <div class="category-tag">{{ categoria.nome_categoria }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="price">R$ {{ game_model.preco }}</div>
+                <div class="container-compra">
+                    {% if game_model.pre_venda == True %}
+                        <div class="pre-venda">🔥 EM PRÉ-VENDA</div>
+                    {% endif %}
+
+                    <button class="buy-btn">COMPRAR AGORA</button>                    
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Detalhes -->
+    <section id="details">
+        <div class="details-container">
+            <h2 class="section-title">Sobre o Jogo</h2>
+            
+            <div class="description-box">
+                <h3>Descrição</h3>
+                <p>{{ game_model.descricao }}</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4>Data de Lançamento</h4>
+                    <p>{{ game_model.data_lancamento }}</p>
+                </div>
+                <div class="info-item">
+                    <h4>Preço</h4>
+                    <p>R$ {{ game_model.preco }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+{% endblock %}

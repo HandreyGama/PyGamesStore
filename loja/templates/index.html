@@ -1,0 +1,140 @@
+{% extends 'navbar_base.html' %}
+{% load static %}
+{% load custom_tags %}
+{% block title %}
+Home
+{% endblock %}
+{% block content %}
+    <!-- HERO -->
+    <section id="inicio">
+        <div id="inicio-container">
+            <div id="banners-carousel">
+                {% for image in banner_images %}
+                <img
+                    class="image_banner {% if forloop.first %}active{% endif %}"
+                    src="{% static 'media/' %}{{ image.image_path }}"
+                    alt="">
+                {% endfor %}
+            </div>
+            <div id="inicio-container-text">
+                <h1 id="inicio-title">Games Store!</h1>
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Animi harum impedit veritatis ea similique deleniti recusandae quas.
+                </p>
+                <a href="" class="hero-btn">Ver Catálogo</a>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- GAMES -->
+    <section id="games">
+        <div id="games-container">
+            <div class="carousel-games">
+ 
+                <!-- Últimos Lançamentos -->
+                <div class="carousel-section">
+                    <div class="carousel-section-header">
+                        <h2 class="carousel-section-title">Últimos Lançamentos</h2>
+                        <span class="carousel-badge">Novo</span>
+                    </div>
+                    <div class="carousel-track-wrap">
+                        <button class="carousel-btn carousel-btn-left" onclick="carouselScroll(this, -1)">&#8249;</button>
+                        <div class="carousel">
+                            {% for game in ultimos_lancamentos %}
+                            <div onclick="window.location.href='/game/id/{{ game.id }}'" class="carousel-card">
+                                <div class="games-img-wrap">
+                                    <img class="games-img" src="{% static 'media/' %}{{ game.image_path }}" alt="{{ game.titulo }}">
+                                    <div class="games-img-overlay"></div>
+                                    <span class="game-tag game-tag-new">Novo</span>
+                                </div>
+                                <div class="carousel-card-body">
+                                    <h3>{{ game.titulo }}</h3>
+                                    <div class="card-row">
+                                        <h4>R$ {{ game.preco }}</h4>
+                                    </div>
+                                </div>
+                                <button class="card-add-btn">+</button>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="carousel-fade-right"></div>
+                        <button class="carousel-btn carousel-btn-right" onclick="carouselScroll(this, 1)">&#8250;</button>
+                    </div>
+                </div>
+ 
+                <!-- Categorias dinâmicas -->
+                {% for categoria in todas_categorias %}
+                {% filtrar_game_por_categoria categoria as jogos_filtrados %}
+                <div class="carousel-section">
+                    <div class="carousel-section-header">
+                        <h2 class="carousel-section-title">{{ categoria.nome_categoria }}</h2>
+                        <span class="carousel-badge" style="background:rgba(150,100,232,0.12);color:#a87ff0;border-color:rgba(150,100,232,0.3)">Categoria</span>
+                    </div>
+                    <div class="carousel-track-wrap">
+                        <button class="carousel-btn carousel-btn-left" onclick="carouselScroll(this, -1)">&#8249;</button>
+                        <div class="carousel">
+                            {% for game in jogos_filtrados %}
+                            <div onclick="window.location.href='/game/id/{{ game.id }}'" class="carousel-card">
+                                <div class="games-img-wrap">
+                                    <img class="games-img" src="{% static 'media/' %}{{ game.image_path }}" alt="{{ game.titulo }}">
+                                    <div class="games-img-overlay"></div>
+                                </div>
+                                <div class="carousel-card-body">
+                                    <h3>{{ game.titulo }}</h3>
+                                    <div class="card-row">
+                                        <h4>R$ {{ game.preco }}</h4>
+                                    </div>
+                                </div>
+                                <button class="card-add-btn">+</button>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="carousel-fade-right"></div>
+                        <button class="carousel-btn carousel-btn-right" onclick="carouselScroll(this, 1)">&#8250;</button>
+                    </div>
+                </div>
+                {% endfor %}
+ 
+            </div>
+        </div>
+    </section>
+
+    <footer id="contatos">
+        <h1>Contatos</h1>
+        <p>Email: PYGamesStore@gmail.com</p>
+    </footer>
+ 
+    <script>
+        function carouselScroll(btn, dir) {
+            const track = btn.closest('.carousel-track-wrap').querySelector('.carousel');
+            track.scrollBy({ left: dir * 520, behavior: 'smooth' });
+        }
+
+        const banners = document.querySelectorAll('.image_banner');
+        let current = 0;
+        if (banners.length > 1) {
+            setInterval(() => {
+                banners[current].classList.remove('active');
+                current = (current + 1) % banners.length;
+                banners[current].classList.add('active');
+            }, 4000);
+        }
+        function carouselScroll(btn, dir) {
+
+        const track = btn
+            .closest('.carousel-track-wrap')
+            .querySelector('.carousel');
+
+        const card = track.querySelector('.carousel-card');
+
+        const scrollAmount = card.offsetWidth + 24;
+
+        track.scrollBy({
+            left: dir * scrollAmount * 2,
+            behavior: 'smooth'
+        });
+    }
+    </script>
+
+{% endblock %}

@@ -14,7 +14,7 @@ class GamesModel(models.Model):
     titulo = models.CharField("titulo",null=False,max_length=100,blank=False)
     data_lancamento = models.DateField("data",null=False,blank=False)
     image_path = models.ImageField("image_path",null=False,blank=False,upload_to="uploads/")
-    descricao = models.CharField("descricao",null=False,blank=False)
+    descricao = models.CharField("descricao",null=False,blank=False,max_length=500)
     categoria = models.ManyToManyField(GamesCategorias,blank=False,null=False)
     preco = models.DecimalField(max_digits=10,decimal_places=2,null=False,blank=False,default=Decimal('0.00'))
     pre_venda = models.BooleanField("pre venda",null=False,blank=False,default=False)
@@ -34,7 +34,7 @@ class GamesModel(models.Model):
         categoria = self.categoria.all()
         return categoria   
 class InicioBannerImages(models.Model):
-    titulo = models.CharField("titulo",null=False,blank=False)
+    titulo = models.CharField("titulo",null=False,blank=False,max_length=100)
     image_path = models.ImageField("image_path",upload_to="uploads/")
     def __str__(self) -> str:
         return self.titulo

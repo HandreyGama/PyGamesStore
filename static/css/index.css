@@ -365,9 +365,9 @@ body {
 .carousel-btn-left  { left:  4px; }
 .carousel-btn-right { right: 4px; }
 
+
 .carousel-card {
-    flex: 0 0 auto;
-    width: 250px;
+    width: 200px;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
@@ -522,4 +522,17 @@ body {
 #contatos p {
     font-size: 14px;
     margin: 0;
+}
+.glide__track {
+    overflow: visible !important;
+    padding-top: 10px;
+    padding-bottom: 20px;
+}
+
+.glide__slides {
+    overflow: visible !important;
+}
+
+.glide__slide {
+    height: auto !important;
 }

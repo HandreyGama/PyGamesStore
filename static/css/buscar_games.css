@@ -87,15 +87,15 @@ body {
     box-shadow: 0 0 0 4px rgba(58, 232, 84, 0.2);
 }
 
-/* Results Section */
 #results {
     max-width: 1400px;
-    margin: 0 auto;
+    margin: 25vh auto;
     padding: 20px 30px 80px;
 }
 
 .results-header {
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 32px;
@@ -129,6 +129,7 @@ body {
 
 .game-card:hover {
     transform: translateY(-8px);
+    cursor: pointer;
     border-color: var(--green-neon);
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
 }

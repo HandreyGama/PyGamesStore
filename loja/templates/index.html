@@ -4,8 +4,14 @@
 {% block title %}
 Home
 {% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide/dist/css/glide.core.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide/dist/css/glide.theme.min.css">
+{% endblock %}
+{% block extra_js_header %}
+    <script src="https://cdn.jsdelivr.net/npm/@glidejs/glide"></script>
+{% endblock%}
 {% block content %}
-    <!-- HERO -->
     <section id="inicio">
         <div id="inicio-container">
             <div id="banners-carousel">
@@ -26,44 +32,51 @@ Home
             </div>
         </div>
     </section>
- 
-    <!-- GAMES -->
+
     <section id="games">
         <div id="games-container">
             <div class="carousel-games">
- 
-                <!-- Últimos Lançamentos -->
+
                 <div class="carousel-section">
                     <div class="carousel-section-header">
                         <h2 class="carousel-section-title">Últimos Lançamentos</h2>
                         <span class="carousel-badge">Novo</span>
                     </div>
                     <div class="carousel-track-wrap">
-                        <button class="carousel-btn carousel-btn-left" onclick="carouselScroll(this, -1)">&#8249;</button>
-                        <div class="carousel">
-                            {% for game in ultimos_lancamentos %}
-                            <div onclick="window.location.href='/game/id/{{ game.id }}'" class="carousel-card">
-                                <div class="games-img-wrap">
-                                    <img class="games-img" src="{% static 'media/' %}{{ game.image_path }}" alt="{{ game.titulo }}">
-                                    <div class="games-img-overlay"></div>
-                                    <span class="game-tag game-tag-new">Novo</span>
-                                </div>
-                                <div class="carousel-card-body">
-                                    <h3>{{ game.titulo }}</h3>
-                                    <div class="card-row">
-                                        <h4>R$ {{ game.preco }}</h4>
-                                    </div>
-                                </div>
-                                <button class="card-add-btn">+</button>
+                        <div class="glide">
+                            <div class="glide__arrows" data-glide-el="controls">
+                                <button class="glide__arrow glide__arrow--left" data-glide-dir="<">prev</button>
+                                <button class="glide__arrow glide__arrow--right" data-glide-dir=">">next</button>
                             </div>
-                            {% endfor %}
+                            <div class="glide__track" data-glide-el="track">
+                                <ul class="glide__slides">
+                                    {% for game in ultimos_lancamentos %}
+                                    <li onclick="window.location.href='/game/id/{{ game.id }}'" class="glide__slide carousel-card">
+                                        <div class="games-img-wrap">
+                                            <img class="games-img" src="{% static 'media/' %}{{ game.image_path }}" alt="{{ game.titulo }}">
+                                            <div class="games-img-overlay"></div>
+                                            <span class="game-tag game-tag-new">Novo</span>
+                                        </div>
+                                        <div class="carousel-card-body">
+                                            <h3>{{ game.titulo }}</h3>
+                                            <div class="card-row">
+                                                <h4>R$ {{ game.preco }}</h4>
+                                            </div>
+                                        </div>
+                                        <button class="card-add-btn">+</button>
+                                    </li>          
+                                    {% endfor %}                          
+                                </ul>
+                            </div>
+                            
+                            
+
                         </div>
                         <div class="carousel-fade-right"></div>
-                        <button class="carousel-btn carousel-btn-right" onclick="carouselScroll(this, 1)">&#8250;</button>
+                        
                     </div>
                 </div>
- 
-                <!-- Categorias dinâmicas -->
+
                 {% for categoria in todas_categorias %}
                 {% filtrar_game_por_categoria categoria as jogos_filtrados %}
                 <div class="carousel-section">
@@ -72,30 +85,35 @@ Home
                         <span class="carousel-badge" style="background:rgba(150,100,232,0.12);color:#a87ff0;border-color:rgba(150,100,232,0.3)">Categoria</span>
                     </div>
                     <div class="carousel-track-wrap">
-                        <button class="carousel-btn carousel-btn-left" onclick="carouselScroll(this, -1)">&#8249;</button>
-                        <div class="carousel">
-                            {% for game in jogos_filtrados %}
-                            <div onclick="window.location.href='/game/id/{{ game.id }}'" class="carousel-card">
-                                <div class="games-img-wrap">
-                                    <img class="games-img" src="{% static 'media/' %}{{ game.image_path }}" alt="{{ game.titulo }}">
-                                    <div class="games-img-overlay"></div>
-                                </div>
-                                <div class="carousel-card-body">
-                                    <h3>{{ game.titulo }}</h3>
-                                    <div class="card-row">
-                                        <h4>R$ {{ game.preco }}</h4>
-                                    </div>
-                                </div>
-                                <button class="card-add-btn">+</button>
+                        <div class="glide">
+                            <div class="glide__arrows" data-glide-el="controls">
+                                <button class="glide__arrow glide__arrow--left" data-glide-dir="<">prev</button>
+                                <button class="glide__arrow glide__arrow--right" data-glide-dir=">">next</button>
                             </div>
-                            {% endfor %}
+                            <div class="glide__track" data-glide-el="track">
+                                <ul class="glide__slides">
+                                    {% for game in jogos_filtrados %}
+                                    <li onclick="window.location.href='/game/id/{{ game.id }}'" class="glide__slide carousel-card">
+                                        <div class="games-img-wrap">
+                                            <img class="games-img" src="{% static 'media/' %}{{ game.image_path }}" alt="{{ game.titulo }}">
+                                            <div class="games-img-overlay"></div>
+                                        </div>
+                                        <div class="carousel-card-body">
+                                            <h3>{{ game.titulo }}</h3>
+                                            <div class="card-row">
+                                                <h4>R$ {{ game.preco }}</h4>
+                                            </div>
+                                        </div>
+                                        <button class="card-add-btn">+</button>
+                                    </li>                            
+                                    {% endfor %}
+                                </ul>   
+                            </div> 
                         </div>
                         <div class="carousel-fade-right"></div>
-                        <button class="carousel-btn carousel-btn-right" onclick="carouselScroll(this, 1)">&#8250;</button>
                     </div>
                 </div>
                 {% endfor %}
- 
             </div>
         </div>
     </section>
@@ -106,6 +124,30 @@ Home
     </footer>
  
     <script>
+        document.querySelectorAll('.glide').forEach((element) => {
+
+                new Glide(element, {
+                    type: 'carousel',
+                    perView: 5,
+                    gap: 24,
+                focusAt: 'center',
+                    bound: true,
+                    breakpoints: {
+                        1200: {
+                            perView: 3
+                        },
+                        768: {
+                            perView: 2,
+                            gap: 40,
+                        },
+                        480: {
+                            perView: 2,
+                            gap: 10,                            
+                        }
+                    }
+                }).mount();
+
+            });
         function carouselScroll(btn, dir) {
             const track = btn.closest('.carousel-track-wrap').querySelector('.carousel');
             track.scrollBy({ left: dir * 520, behavior: 'smooth' });

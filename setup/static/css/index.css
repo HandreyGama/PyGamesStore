@@ -307,6 +307,8 @@ body {
 /* ── CAROUSEL TRACK ── */
 .carousel-track-wrap {
     position: relative;
+    overflow: hidden;
+
 }
 
 .carousel {
@@ -365,9 +367,9 @@ body {
 .carousel-btn-left  { left:  4px; }
 .carousel-btn-right { right: 4px; }
 
+
 .carousel-card {
-    flex: 0 0 auto;
-    width: 250px;
+    width: 200px;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
@@ -378,9 +380,9 @@ body {
 }
 
 .carousel-card:hover {
-    transform: translateY(-6px) scale(1.02);
+    transform: scale(1.12);
     border-color: rgba(58, 232, 84, 0.45);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(58, 232, 84, 0.12);
+    box-shadow: 0 12px 32px rgba(21, 204, 4, 0.32), 0 0 0 1px rgba(58, 232, 84, 0.12);
 }
 
 /* image wrapper */
@@ -522,4 +524,92 @@ body {
 #contatos p {
     font-size: 14px;
     margin: 0;
+}
+.glide__track {
+    overflow: visible !important;
+    padding-top: 10px;
+    padding-bottom: 20px;
+}
+
+.glide__slides {
+    overflow: visible !important;
+}
+
+.glide__slide {
+    height: auto !important;
+    transition: all ease-in-out 300ms;
+}
+.glide__slide--active {
+    height: auto !important;
+    transform: scale(1.10);
+}
+@media (max-width: 758px) {
+    .glide__slide {
+        width: 10vw;
+        height: 30vh !important;
+        transition: all ease-in-out 300ms;
+    }
+    .glide__slide--active {
+        height: auto !important;
+        transform: scale(1);
+    }
+    .glide__arrows {
+        display: none !important;
+    }
+    #navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        height: 20vh;
+        z-index: 10;
+        background-color: rgba(15, 13, 20, 0.75);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 10px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    #navbar-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+    #navtitle{
+        width: 60vw;
+        text-align: center;
+    }
+    #navsearch{
+         width: 60vw;
+    }
+    #navsearch-container{
+        width: 100%;
+    }
+    #navsearch-input {
+        background-color: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        color: white;
+        padding: 8px 14px;
+        width: 100%;
+        height: 40px;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        transition: border-color 0.2s, background 0.2s;
+    }  
+    #navlinks {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+        height: 35px;
+        margin-top: 15px;
+        padding: 0;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+        list-style: none;
+    }
+
 }
